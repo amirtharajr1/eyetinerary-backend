@@ -16,6 +16,11 @@ app.use('/api/media', mediaRoutes);
 // Serve the 'uploads' folder so you can view images in the browser after uploading
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
+// Redirect root to test upload page
+app.get('/test-upload', (req, res) => {
+  res.redirect('/api/media/test');
+});
+
 // Start the server
 app.listen(PORT, '0.0.0.0', () => { // '0.0.0.0' allows external access
   console.log(`Server running!`);
